@@ -1,0 +1,2 @@
+layers,d_model,heads,context,batch,params,forward_ms,backward_ms,tokens_per_s
+2,64,4,32,2,109824,4.314099904149771,5.317999981343746,12034.599515705255
