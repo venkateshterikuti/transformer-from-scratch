@@ -1,4 +1,4 @@
-# Transformer From Scratch: The Scaling Journey from 2M to 52M Parameters
+﻿# Transformer From Scratch: The Scaling Journey from 2M to 52M Parameters
 
 **TL;DR**: What happens when you build the **same transformer architecture** from scratch and systematically scale it across every dimension? I built transformers ranging from 2.4M parameter character-level models on MacBooks to 52M parameter BPE transformers on H100s, exploring how architectural decisions, hardware choices, and tokenization strategies fundamentally change the game.
 
@@ -79,10 +79,10 @@ def forward(self, x: torch.Tensor) -> torch.Tensor:
 ```
 
 **Architecture highlights:**
-- ✅ **Pre-normalization**: LayerNorm before attention/FFN for stable training
-- ✅ **Sinusoidal positional encoding**: Classic "Attention Is All You Need" implementation  
-- ✅ **Causal masking**: Perfect autoregressive generation behavior
-- ✅ **Explicit operations**: Every matrix multiplication and tensor operation visible
+- âœ… **Pre-normalization**: LayerNorm before attention/FFN for stable training
+- âœ… **Sinusoidal positional encoding**: Classic "Attention Is All You Need" implementation  
+- âœ… **Causal masking**: Perfect autoregressive generation behavior
+- âœ… **Explicit operations**: Every matrix multiplication and tensor operation visible
 
 ---
 
@@ -124,11 +124,11 @@ The Mini Transformer training story:
 - **Initial Loss**: 4.35 (completely random predictions)
 - **Final Training Loss**: 1.39 (strong pattern learning)  
 - **Validation Loss**: 1.53 (good generalization)
-- **Perplexity**: exp(1.53) ≈ **4.6** (impressive for character-level)
+- **Perplexity**: exp(1.53) â‰ˆ **4.6** (impressive for character-level)
 
 | Mini transformer training curve | Training throughput consistency |
 |:---:|:---:|
-| ![Mini transformer training curve](images/mac/train_loss.png) | ![Training throughput consistency](images/mac/train_tokens_per_s.png) |
+| ![Mini transformer training curve](benchmarks/mac/train_loss.png) | ![Training throughput consistency](benchmarks/mac/train_tokens_per_s.png) |
 
 ### Text Generation: Character-Level Magic
 
@@ -149,11 +149,11 @@ I have set the rest us out for your head.
 ```
 
 **What 2.4M Parameters Learned:**
-- ✅ **Character names**: AUTOLYCUS, proper nouns from training
-- ✅ **Dialogue structure**: Speaker labels and conversational flow  
-- ✅ **Shakespearean syntax**: Archaic constructions and vocabulary
-- ✅ **Local coherence**: Sentence-level grammatical consistency
-- ⚠️ **Global coherence**: Some semantic drift over longer passages
+- âœ… **Character names**: AUTOLYCUS, proper nouns from training
+- âœ… **Dialogue structure**: Speaker labels and conversational flow  
+- âœ… **Shakespearean syntax**: Archaic constructions and vocabulary
+- âœ… **Local coherence**: Sentence-level grammatical consistency
+- âš ï¸ **Global coherence**: Some semantic drift over longer passages
 
 ---
 
@@ -234,10 +234,10 @@ if self.cfg.use_amp and self.device.type == 'cuda':
 ```
 
 **Mixed Precision Benefits:**
-- ✅ **Memory breakthrough**: Train 2x larger models
-- ✅ **Speed advantage**: Native tensor core acceleration  
-- ✅ **Stability**: Better than fp16 for transformer training
-- ✅ **Quality preservation**: Minimal accuracy loss
+- âœ… **Memory breakthrough**: Train 2x larger models
+- âœ… **Speed advantage**: Native tensor core acceleration  
+- âœ… **Stability**: Better than fp16 for transformer training
+- âœ… **Quality preservation**: Minimal accuracy loss
 
 ### Medium Transformer Training Results
 
@@ -270,12 +270,12 @@ python gpu_run/train_gpu.py \
 
 | GPU training dynamics | GPU training throughput |
 |:---:|:---:|
-| ![GPU training dynamics](images/gpu/train_loss.png) | ![GPU training throughput](images/gpu/train_tokens_per_s.png) |
+| ![GPU training dynamics](benchmarks/gpu/train_loss.png) | ![GPU training throughput](benchmarks/gpu/train_tokens_per_s.png) |
 
 **The Medium Transformer Journey:**
-- **Phase 1 (0-1K steps)**: Rapid descent from 10.58 → 6.0
-- **Phase 2 (1K-10K steps)**: Steady convergence 6.0 → 4.0  
-- **Phase 3 (10K-30K steps)**: Fine-tuning plateau 4.0 → 3.2
+- **Phase 1 (0-1K steps)**: Rapid descent from 10.58 â†’ 6.0
+- **Phase 2 (1K-10K steps)**: Steady convergence 6.0 â†’ 4.0  
+- **Phase 3 (10K-30K steps)**: Fine-tuning plateau 4.0 â†’ 3.2
 
 ### Text Generation: Long-Range Coherence
 
@@ -290,10 +290,10 @@ python gpu_run/sample_gpu.py --checkpoint checkpoints/gpu_model.pt \
 > *In a distant future, the player moves through the fictional universe in a parallel universe, which itself sees in the game world's central event. The game's main event, which includes events in the universe, is a parody of the series and the series. The game's title is also a reference to the series, which was created by the company's president...*
 
 **Quality Observations:**
-- ✅ **Long-range coherence**: Multi-sentence consistency
-- ✅ **Domain knowledge**: Understanding of gaming/fictional concepts
-- ✅ **Complex syntax**: Proper nested clause structures  
-- ✅ **Contextual references**: Maintains thematic consistency
+- âœ… **Long-range coherence**: Multi-sentence consistency
+- âœ… **Domain knowledge**: Understanding of gaming/fictional concepts
+- âœ… **Complex syntax**: Proper nested clause structures  
+- âœ… **Contextual references**: Maintains thematic consistency
 
 ---
 
@@ -307,27 +307,27 @@ python gpu_run/sample_gpu.py --checkpoint checkpoints/gpu_model.pt \
 | **Throughput** | 80K tok/s | **255K tok/s** | **3.2x** | H100 power vs Accessibility |
 | **Training Time** | 3 minutes | 2 hours | **40x** | Iteration speed vs Quality |
 | **Memory** | ~8GB | 60GB | **7.5x** | Accessibility vs Scale |
-| **Hardware Cost** | $0 | $3-5/session | **∞** | Democratization vs Performance |
+| **Hardware Cost** | $0 | $3-5/session | **âˆž** | Democratization vs Performance |
 | **Text Quality** | Local coherence | **Global coherence** | **Qualitative leap** | Speed vs Sophistication |
 
 ### The Scaling Sweet Spots
 
 **Mini Transformer Zone (2-10M parameters):**
-- ✅ **Research & Education**: Perfect for learning and experimentation
-- ✅ **Rapid Prototyping**: 3-minute feedback loops
-- ✅ **Accessibility**: Runs on any modern laptop
-- ✅ **Cost Efficiency**: Zero marginal training cost
+- âœ… **Research & Education**: Perfect for learning and experimentation
+- âœ… **Rapid Prototyping**: 3-minute feedback loops
+- âœ… **Accessibility**: Runs on any modern laptop
+- âœ… **Cost Efficiency**: Zero marginal training cost
 
 **Medium Transformer Zone (50M+ parameters):**  
-- ✅ **Production Applications**: Real-world text generation
-- ✅ **Advanced Capabilities**: Long-range coherence and world knowledge
-- ✅ **Professional Scale**: Industry-standard performance
-- ✅ **Research Foundation**: Base for larger model development
+- âœ… **Production Applications**: Real-world text generation
+- âœ… **Advanced Capabilities**: Long-range coherence and world knowledge
+- âœ… **Professional Scale**: Industry-standard performance
+- âœ… **Research Foundation**: Base for larger model development
 
 ### Scaling Laws I Discovered
 
 **1. The Parameter-Quality Relationship:**
-- **Linear scaling**: Each 10x parameter increase ≈ 1-2 point perplexity improvement
+- **Linear scaling**: Each 10x parameter increase â‰ˆ 1-2 point perplexity improvement
 - **Diminishing returns**: Biggest gains in first 10M parameters
 - **Quality threshold**: 20M+ parameters needed for coherent long-form generation
 
@@ -397,10 +397,10 @@ torch.save({
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| **Pre-norm** | Training stability | ✅ Stable across all scales |
-| **Sinusoidal PE** | Length generalization | ✅ Good extrapolation |
-| **Causal masking** | Autoregressive generation | ✅ Perfect behavior |
-| **Explicit einsum** | Code clarity | ✅ No performance penalty |
+| **Pre-norm** | Training stability | âœ… Stable across all scales |
+| **Sinusoidal PE** | Length generalization | âœ… Good extrapolation |
+| **Causal masking** | Autoregressive generation | âœ… Perfect behavior |
+| **Explicit einsum** | Code clarity | âœ… No performance penalty |
 
 ---
 
@@ -409,22 +409,22 @@ torch.save({
 ### The Winner? It Depends on Your Goals
 
 **Choose Mini Transformers (2-10M) When:**
-- 🎓 **Learning & Research**: Understanding transformer internals
-- ⚡ **Rapid Iteration**: Need 3-minute feedback loops
-- 💻 **Local Development**: Working on laptops without cloud access
-- 💰 **Cost Sensitivity**: Zero marginal training costs matter
-- 🔍 **Interpretability**: Want to understand every component
+- ðŸŽ“ **Learning & Research**: Understanding transformer internals
+- âš¡ **Rapid Iteration**: Need 3-minute feedback loops
+- ðŸ’» **Local Development**: Working on laptops without cloud access
+- ðŸ’° **Cost Sensitivity**: Zero marginal training costs matter
+- ðŸ” **Interpretability**: Want to understand every component
 
 **Choose Medium Transformers (20-100M) When:**
-- 🚀 **Production Applications**: Need real-world text quality
-- 🌍 **Global Coherence**: Require long-range semantic understanding  
-- 📊 **Professional Scale**: Industry-standard performance expectations
-- 🔬 **Advanced Research**: Foundation for larger model development
-- 💪 **Hardware Available**: Have access to professional GPU infrastructure
+- ðŸš€ **Production Applications**: Need real-world text quality
+- ðŸŒ **Global Coherence**: Require long-range semantic understanding  
+- ðŸ“Š **Professional Scale**: Industry-standard performance expectations
+- ðŸ”¬ **Advanced Research**: Foundation for larger model development
+- ðŸ’ª **Hardware Available**: Have access to professional GPU infrastructure
 
 ### The Meta-Lesson: Master Fundamentals First
 
-This comparative transformer journey reveals that there is no "best" scale—only optimal scales for specific use cases. The same principles, architecture, and implementation quality that enabled scaling from 2.4M to 52M parameters will continue to matter as models grow to 100M, 1B, and beyond.
+This comparative transformer journey reveals that there is no "best" scaleâ€”only optimal scales for specific use cases. The same principles, architecture, and implementation quality that enabled scaling from 2.4M to 52M parameters will continue to matter as models grow to 100M, 1B, and beyond.
 
 **Key Takeaway**: Master the fundamentals at small scale, understand the trade-offs deeply, then scale with confidence. The transformer architecture's power lies not just in its scale, but in the quality of its implementation and the wisdom of its application.
 
@@ -483,6 +483,7 @@ python gpu_run/sample_gpu.py --checkpoint checkpoints/gpu_model.pt \
 
 ---
 
-This exploration demonstrates that meaningful AI research and development is accessible at every scale—from laptop experiments to production deployments.
+This exploration demonstrates that meaningful AI research and development is accessible at every scaleâ€”from laptop experiments to production deployments.
 
-**[⭐ Star this repository](https://github.com/venkateshterikuti/transformer-from-scratch)** if you found this scaling journey helpful!
+**[â­ Star this repository](https://github.com/venkateshterikuti/transformer-from-scratch)** if you found this scaling journey helpful!
+
